@@ -1,15 +1,18 @@
 class Murmur < Formula
   desc "Local macOS menu-bar push-to-talk dictation app"
   homepage "https://github.com/nosweattech/murmur"
-  url "https://github.com/nosweattech/murmur/releases/download/v0.2.0/Murmur-0.2.0-macos.zip"
-  version "0.2.0"
-  sha256 "6aa27f88b6b2c7c971ed184a69d5644f74d6d6369e16b5141e9477ac0cec9a9d"
+  url "https://github.com/nosweattech/murmur/releases/download/v0.2.1/Murmur-0.2.1-macos.zip"
+  version "0.2.1"
+  sha256 "3dcb064ecd16a660002ca8c989e6b39f8c837fd2be24a8bde2bf8a911f9cd687"
 
   depends_on :macos => :ventura
   depends_on "whisper-cpp"
 
   def install
-    prefix.install "Murmur.app"
+    # Homebrew changes into the single top-level directory in archives.
+    # Since our archive is a .app bundle, the install buildpath contains
+    #  rather than .
+    (prefix/"Murmur.app").install "Contents"
 
     (bin/"murmur").write <<~EOS
       #!/bin/bash
