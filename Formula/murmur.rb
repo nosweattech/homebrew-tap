@@ -1,9 +1,9 @@
 class Murmur < Formula
   desc "Local macOS menu-bar push-to-talk dictation app"
   homepage "https://github.com/nosweattech/murmur"
-  url "https://github.com/nosweattech/murmur/releases/download/v0.1.1-pre/Murmur-0.1.1-pre-macos.zip"
-  version "0.1.1-pre"
-  sha256 "2153e2952843170401342f4281a508ef4d88f4df687799c31eb00c30bcfefc3a"
+  url "https://github.com/nosweattech/murmur/releases/download/v0.2.0/Murmur-0.2.0-macos.zip"
+  version "0.2.0"
+  sha256 "6aa27f88b6b2c7c971ed184a69d5644f74d6d6369e16b5141e9477ac0cec9a9d"
 
   depends_on :macos => :ventura
   depends_on "whisper-cpp"
